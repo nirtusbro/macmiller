@@ -64,5 +64,5 @@ export function Photo({ k, className = '', pos }: { k: PhotoKey; className?: str
     const t = gsap.fromTo(im, { filter: 'brightness(3.200) contrast(.300) sepia(.6)' }, { filter: 'brightness(1) contrast(1) sepia(0)', duration: 2.6, ease: 'power2.out', scrollTrigger: { trigger: ref.current, start: 'top 82%' } })
     return () => { t.scrollTrigger?.kill(); t.revert() }
   }, [calm])
-  return <figure ref={ref} className={'photo ' + className}><div className="print"><img src={`/photos/${k}.webp`} width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async" style={{ objectPosition: pos }} /></div><figcaption>{p.cap}. <a href={p.url} target="_blank" rel="noreferrer">{p.by}, {p.lic}</a></figcaption></figure>
+  return <figure ref={ref} className={'photo ' + className}><div className="print"><img src={`${import.meta.env.BASE_URL}photos/${k}.webp`} width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async" style={{ objectPosition: pos }} /></div><figcaption>{p.cap}. <a href={p.url} target="_blank" rel="noreferrer">{p.by}, {p.lic}</a></figcaption></figure>
 }

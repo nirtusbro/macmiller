@@ -25,7 +25,7 @@ export class Engine {
   constructor(public canvas: HTMLCanvasElement) {
     this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', alpha: false })
     this.r.autoClear = false
-    this.tex = new THREE.TextureLoader().load('/photos/portrait-map.webp', () => { this.dirty = true })
+    this.tex = new THREE.TextureLoader().load(import.meta.env.BASE_URL + 'photos/portrait-map.webp',() => { this.dirty = true })
     this.tex.colorSpace = THREE.NoColorSpace; this.tex.minFilter = THREE.LinearFilter; this.tex.generateMipmaps = false
     this.maskC.width = MASK_W; this.maskC.height = MASK_H; this.repaint(false)
     this.mask = new THREE.CanvasTexture(this.maskC); this.mask.generateMipmaps = false; this.mask.minFilter = THREE.LinearFilter

@@ -121,7 +121,7 @@ export function Movies() {
     <h2 className="credits" aria-label="Watching Movies with the Sound Off">{['Watching', 'Movies', 'with', 'the', 'Sound', 'Off'].map(w => <b key={w} className={w.length < 5 ? 'sm' : ''} aria-hidden="true">{w}</b>)}</h2>
     <p className="sub">A house in the Los Angeles hills, a film on mute, somebody working out what the picture ought to sound like.</p>
     <div className="reel" ref={reel}><div className="stick"><div className="set">
-      <div className="tv" data-anchor ref={tv}><div className={'screen c' + ch}>{c.d ? <Doodle d={c.d} /> : <img src="/photos/space.webp" width={1100} height={1641} alt="Mac Miller singing on the Space Migration Tour, 2013. Photo: The Come Up Show, CC BY 2.0" loading="lazy" />}<span className="chn">{c.n}</span><p className="cc">{c.cc}</p><div className="snow" aria-hidden="true" /></div></div>
+      <div className="tv" data-anchor ref={tv}><div className={'screen c' + ch}>{c.d ? <Doodle d={c.d} /> : <img src={import.meta.env.BASE_URL + 'photos/space.webp'} width={1100} height={1641} alt="Mac Miller singing on the Space Migration Tour, 2013. Photo: The Come Up Show, CC BY 2.0" loading="lazy" />}<span className="chn">{c.n}</span><p className="cc">{c.cc}</p><div className="snow" aria-hidden="true" /></div></div>
       <div className="remote"><div className="keys" role="group" aria-label="Channels">{CH.map((x, i) => <button key={x.n} aria-pressed={i === ch} aria-label={`Channel ${x.n}, ${x.t}`} onClick={() => tune(i)}>{x.n}</button>)}</div>
         <div aria-live="polite"><h3>{c.t}</h3><p>{c.c}</p></div></div>
     </div></div></div>
